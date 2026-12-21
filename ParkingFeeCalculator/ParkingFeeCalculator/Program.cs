@@ -15,6 +15,11 @@ class Program
 
         
         // 1. ფიქსირებული მნიშვნელობები
+        const decimal CarRate = 2.00m;
+        const decimal MotorcycleRate = 1.00m;
+        const decimal BusRate = 5.00m;
+        const decimal TruckRate = 7.00m;
+        
         const int FreeMinutes = 15; // უფასო წუთები
         const int NightThresholdMinutes = 720; // ღამის მომსახურების ზღვარი
         const decimal NightFee = 3.00m; // ღამის მომსახურების საფასური
@@ -28,10 +33,10 @@ class Program
         // 2. მონაცემების შეყვანა და ვალიდაცია
         // ტრანსპორტის ტიპი (ჯერ ვაჩვენებთ ტიპების სიას)
         Console.WriteLine("Vehicle Types:");
-        Console.WriteLine("  1 - Car        (2.00 ₾ per hour)");
-        Console.WriteLine("  2 - Motorcycle (1.00 ₾ per hour)");
-        Console.WriteLine("  3 - Bus        (5.00 ₾ per hour)");
-        Console.WriteLine("  4 - Truck      (7.00 ₾ per hour)");
+        Console.WriteLine($"  1 - Car        ({CarRate:F2} ₾ per hour)");
+        Console.WriteLine($"  2 - Motorcycle ({MotorcycleRate:F2} ₾ per hour)");
+        Console.WriteLine($"  3 - Bus        ({BusRate:F2} ₾ per hour)");
+        Console.WriteLine($"  4 - Truck      ({TruckRate:F2} ₾ per hour)");
         Console.WriteLine();
 
         Console.Write("Vehicle Type (1-4): ");
@@ -128,10 +133,10 @@ class Program
 
         decimal hourlyRate = vehicleType switch
         {
-            1 => 2.00m,
-            2 => 1.00m,
-            3 => 5.00m,
-            4 => 7.00m,
+            1 => CarRate,
+            2 => MotorcycleRate,
+            3 => BusRate,
+            4 => TruckRate,
             _ => 0m
         };
 
